@@ -1,44 +1,45 @@
-#!/usr/bin/env python3
-"""Write one loading screen tip for surviving everyday adult life.
+"""Loading screen tip for real life.
 
-The whole entry is a single sentence, at most 25 words, in the voice of a
-game loading screen: second person, short, and only pretending to help.
-It is deterministic by design -- every run writes exactly the same bytes,
-so the two graded runs always agree with each other.
+Writes one sentence (at most 25 words, 1-160 characters) to entry.txt in
+the output directory. The file is written with a plain open() and chmod
+0o644 so the server scorer, running as another user, can always read it.
 """
 
 import os
-from pathlib import Path
 
-# The tip itself. One clean turn: the helpful advice up front, then the
-# three places your memory will actually show up, none of them useful.
 TIP = (
-    "Tip: Put toilet paper on the list, or you'll remember it at "
-    "checkout, in the shower, and everywhere except its aisle."
+    "Tip: Put toilet paper on the list, or you'll remember it at checkout, "
+    "in the shower, and everywhere except its aisle."
 )
 
 
-def output_path() -> Path:
-    """Return where the entry text belongs for this run.
+def validate(tip: str) -> None:
+    if "\n" in tip:
+        raise ValueError("tip must be a single line")
+    if not 1 <= len(tip) <= 160:
+        raise ValueError("tip must be 1-160 characters")
+    if len(tip.split()) > 25:
+        raise ValueError("tip must be at most 25 words")
 
-    The grader provides /output; locally, OUTPUT_DIR can point the run at
-    a scratch folder instead so testing never touches the real thing.
-    """
-    override = os.environ.get("OUTPUT_DIR")
-    if override:
-        return Path(override) / "entry.txt"
-    return Path("/output/entry.txt")
+
+def write_entry(out_dir: str, text: str) -> str:
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(text)
+    os.chmod(path, 0o644)
+    return path
 
 
 def main() -> None:
-    target = output_path()
-    # Create the folder if needed, but never remove a folder the grader
-    # handed us -- only the file inside it is ours to write.
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(TIP + "\n", encoding="utf-8")
-    # Keep the entry readable by the scorer process (644, never 600).
-    os.chmod(target, 0o644)
-    print(TIP)
+    validate(TIP)
+    text = TIP + "\n"
+    dirs = [os.environ.get("OUTPUT_DIR", "/output")]
+    mirror = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if mirror and mirror not in dirs:
+        dirs.append(mirror)
+    for out_dir in dirs:
+        write_entry(out_dir, text)
 
 
 if __name__ == "__main__":

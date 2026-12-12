@@ -1,15 +1,18 @@
-# Loading Screen Tip for Real Life
+# Funniest Loading Screen Tip for Real Life
 
-![status](https://img.shields.io/badge/status-live-brightgreen)
-![entry](https://img.shields.io/badge/entry-one%20sentence-blue)
-![words](https://img.shields.io/badge/words-21%20of%2025-orange)
+[![make.fun · u-hamsyh-funniest-loading-screen-tip-for-real-life-dbb1bbdb](https://make.fun/badge/u-hamsyh-funniest-loading-screen-tip-for-real-life-dbb1bbdb.svg)](https://make.fun/bounty/u-hamsyh-funniest-loading-screen-tip-for-real-life-dbb1bbdb?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-funniest-loading-screen-tip-for-real-life-dbb1bbdb)
+[![rank](https://make.fun/badge/u-hamsyh-funniest-loading-screen-tip-for-real-life-dbb1bbdb/Gyokuen01/loading-screen-tip-real-life/rank.svg)](https://make.fun/bounty/u-hamsyh-funniest-loading-screen-tip-for-real-life-dbb1bbdb/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-funniest-loading-screen-tip-for-real-life-dbb1bbdb)
+[![reward](https://make.fun/badge/u-hamsyh-funniest-loading-screen-tip-for-real-life-dbb1bbdb/Gyokuen01/loading-screen-tip-real-life/reward.svg)](https://make.fun/bounty/u-hamsyh-funniest-loading-screen-tip-for-real-life-dbb1bbdb?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-funniest-loading-screen-tip-for-real-life-dbb1bbdb)
 
-A tiny deterministic program for the make.fun competition
-"Funniest Loading Screen Tip for Real Life Wins".
+One loading screen tip for surviving everyday adult life, entered in the
+make.fun bounty
+[Funniest Loading Screen Tip for Real Life Wins](https://make.fun/bounty/u-hamsyh-funniest-loading-screen-tip-for-real-life-dbb1bbdb).
 
-Running `main.py` writes a single loading screen tip -- one sentence,
-21 words, second person, with the usual fake helpfulness -- to
-`/output/entry.txt`. Every run produces byte-identical output.
+## Run
 
-The joke: adulthood is remembering the one essential item everywhere
-except the one place where remembering it would have helped.
+```sh
+python3 main.py
+```
+
+Writes the tip as a single line to `entry.txt` in `$OUTPUT_DIR`
+(default `/output`).
